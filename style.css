@@ -40,6 +40,7 @@ header {
     place-items: center;
     font-size: 22px;
     font-weight: bold;
+    flex-shrink: 0;
 }
 
 header h1 {
@@ -146,6 +147,14 @@ header p {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+    touch-action: manipulation;
+}
+
+.add-btn:hover {
+    background: #244b8b;
 }
 
 /* SEARCH */
@@ -221,17 +230,23 @@ footer {
     line-height: 1.8;
 }
 
-/* MODAL */
+/* MODAL TAMBAH DATA */
 
 .modal {
     position: fixed;
     inset: 0;
-    background: #00000075;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 18px;
-    z-index: 10;
+    z-index: 99999;
+}
+
+.modal[hidden] {
+    display: none !important;
 }
 
 .modal-box {
@@ -243,11 +258,26 @@ footer {
     position: relative;
     max-height: 90vh;
     overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: modalMasuk 0.2s ease;
+}
+
+@keyframes modalMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .modal-box h2 {
     margin-bottom: 9px;
     color: #315da7;
+    padding-right: 25px;
 }
 
 .modal-box p {
@@ -266,6 +296,7 @@ footer {
     font-size: 27px;
     color: #77849a;
     cursor: pointer;
+    padding: 5px 10px;
 }
 
 .modal-box label {
@@ -273,6 +304,7 @@ footer {
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 8px;
+    color: #344866;
 }
 
 .modal-box input {
@@ -281,6 +313,11 @@ footer {
     border: 1px solid #dce3ee;
     border-radius: 8px;
     margin-bottom: 18px;
+    outline: none;
+}
+
+.modal-box input:focus {
+    border-color: #315da7;
 }
 
 .submit-btn {
@@ -291,6 +328,12 @@ footer {
     color: white;
     border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
+    touch-action: manipulation;
+}
+
+.submit-btn:hover {
+    background: #244b8b;
 }
 
 .submit-btn:disabled {
@@ -306,7 +349,6 @@ footer {
 /* RESPONSIVE HP */
 
 @media (max-width: 600px) {
-
     .container {
         padding: 20px 13px;
     }
@@ -332,6 +374,11 @@ footer {
         align-items: flex-start;
     }
 
+    .add-btn {
+        width: 100%;
+        padding: 14px;
+    }
+
     .data-container {
         grid-template-columns: 1fr;
     }
@@ -340,4 +387,7 @@ footer {
         padding: 16px 12px;
     }
 
+    .modal-box {
+        padding: 23px 20px;
+    }
 }
