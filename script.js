@@ -3,12 +3,12 @@
 // 1. KONEKSI SUPABASE
 // ======================================
 
-const SUPABASE_URL = "MASUKKAN_PROJECT_URL";
-const SUPABASE_ANON_KEY = "MASUKKAN_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://surglrrzuqdzeszxdxti.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_qk1umsSXs03n5r0JLwUgTw_KcBKJ171";
 
 const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
+    https://surglrrzuqdzeszxdxti.supabase.co,
+    sb_publishable_qk1umsSXs03n5r0JLwUgTw_KcBKJ171
 );
 
 // ======================================
